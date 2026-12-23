@@ -1,0 +1,405 @@
+---
+import { BUSINESS, VEHICLE_CATEGORIES, buildWhatsappUrl } from '../data/business';
+---
+
+<section id="araclar" class="section">
+  <div class="container">
+    <div class="vehicles-header" data-reveal>
+      <span class="section-kicker">ARAÇ SINIFINA GÖRE EKİPMAN</span>
+      <h2 class="section-title">
+        HER ARAÇ SINIFINA <span class="accent">DOĞRU KURTARICI</span>
+      </h2>
+      <p class="section-lead">
+        Binek otomobilden ağır ticari kamyona ve şarampol kurtarmaya kadar, aracınızın
+        ölçüsüne ve konumuna uygun donanımla müdahale ediyoruz.
+      </p>
+    </div>
+
+    <div class="vehicle-tabs-shell" data-reveal>
+      <div class="tabs-bar" role="tablist" aria-label="Araç sınıfları" data-vehicle-tablist>
+        {
+          VEHICLE_CATEGORIES.map((category, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${category.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${category.id}`}
+              tabindex={index === 0 ? 0 : -1}
+              class:list={['tab-btn', { 'is-active': index === 0 }]}
+              data-vehicle-tab={category.id}
+            >
+              <span class="tab-code mono-tag">{category.code}</span>
+              <span class="tab-label">{category.label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="tabs-panels">
+        {
+          VEHICLE_CATEGORIES.map((category, index) => (
+            <div
+              role="tabpanel"
+              id={`panel-${category.id}`}
+              aria-labelledby={`tab-${category.id}`}
+              hidden={index !== 0}
+              class="vehicle-panel"
+              data-vehicle-panel={category.id}
+            >
+              <div class="panel-grid">
+                <div class="panel-main">
+                  <span class="panel-code mono-tag">{category.code} · {category.label}</span>
+                  <h3 class="panel-headline">{category.headline}</h3>
+                  <p class="panel-desc">{category.description}</p>
+
+                  <ul class="panel-list">
+                    {category.capabilities.map((cap) => (
+                      <li>{cap}</li>
+                    ))}
+                  </ul>
+
+                  <div class="panel-actions">
+                    <a
+                      href={buildWhatsappUrl(
+                        `Merhaba, ${category.waPreset} hizmeti için destek almak istiyorum.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-whatsapp"
+                    >
+                      <span>{category.label} İçin WhatsApp</span>
+                    </a>
+                    <a href={BUSINESS.phoneHref} class="btn btn-ghost">
+                      <span>{BUSINESS.phoneDisplay}</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="panel-blueprint">
+                  <div class="blueprint-head">
+                    <span class="mono-tag">TEKNİK DONANIM NOTU</span>
+                    <span class="mono-tag blueprint-status">7/24 HAZIR</span>
+                  </div>
+
+                  <div class="blueprint-diagram" aria-hidden="true">
+                    {category.id === 'binek' && (
+                      <svg viewBox="0 0 320 130" fill="none">
+                        <path d="M26 94H294" stroke="rgba(244,242,238,0.22)" stroke-width="2" stroke-dasharray="6 6"/>
+                        <path d="M56 84H264L254 62L218 56L184 36H116L86 58L62 64L56 84Z" stroke="#F4F2EE" stroke-width="2.2" fill="rgba(226,35,26,0.12)"/>
+                        <circle cx="102" cy="86" r="14" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <circle cx="224" cy="86" r="14" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <path d="M40 104H280" stroke="#E2231A" stroke-width="3"/>
+                      </svg>
+                    )}
+                    {category.id === 'hafif-ticari' && (
+                      <svg viewBox="0 0 320 130" fill="none">
+                        <path d="M26 94H294" stroke="rgba(244,242,238,0.22)" stroke-width="2" stroke-dasharray="6 6"/>
+                        <path d="M48 84H270V54L244 34H62C54 34 48 40 48 48V84Z" stroke="#F4F2EE" stroke-width="2.2" fill="rgba(226,35,26,0.12)"/>
+                        <path d="M204 34V84M150 34V62H260" stroke="rgba(244,242,238,0.35)" stroke-width="1.6"/>
+                        <circle cx="96" cy="86" r="15" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <circle cx="232" cy="86" r="15" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <path d="M40 104H280" stroke="#E2231A" stroke-width="3"/>
+                      </svg>
+                    )}
+                    {category.id === 'agir-vasita' && (
+                      <svg viewBox="0 0 320 130" fill="none">
+                        <path d="M22 94H298" stroke="rgba(244,242,238,0.22)" stroke-width="2" stroke-dasharray="6 6"/>
+                        <rect x="42" y="28" width="166" height="56" rx="4" stroke="#F4F2EE" stroke-width="2.2" fill="rgba(226,35,26,0.12)"/>
+                        <path d="M214 84H276V52L254 36H214V84Z" stroke="#F4F2EE" stroke-width="2.2" fill="rgba(244,242,238,0.06)"/>
+                        <circle cx="80" cy="86" r="15" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <circle cx="116" cy="86" r="15" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <circle cx="246" cy="86" r="15" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <path d="M36 104H284" stroke="#E2231A" stroke-width="3"/>
+                      </svg>
+                    )}
+                    {category.id === 'vincli-kurtarma' && (
+                      <svg viewBox="0 0 320 130" fill="none">
+                        <path d="M24 94H188L296 116" stroke="rgba(244,242,238,0.28)" stroke-width="2" stroke-dasharray="6 6"/>
+                        <path d="M48 84H162V54L144 40H108V62H48V84Z" stroke="#F4F2EE" stroke-width="2.2" fill="rgba(244,242,238,0.06)"/>
+                        <path d="M96 62L188 22L254 66" stroke="#E2231A" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M254 66V88" stroke="#F5A623" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <rect x="228" y="88" width="54" height="20" rx="4" transform="rotate(11 228 88)" stroke="#F4F2EE" stroke-width="2" fill="rgba(226,35,26,0.18)"/>
+                        <circle cx="76" cy="86" r="13" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                        <circle cx="140" cy="86" r="13" fill="#0E0F12" stroke="#E2231A" stroke-width="3"/>
+                      </svg>
+                    )}
+                  </div>
+
+                  <p class="blueprint-note">{category.equipmentNote}</p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vehicles-header {
+    margin-bottom: 36px;
+  }
+
+  .vehicle-tabs-shell {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-asphalt);
+  }
+
+  @media (min-width: 768px) {
+    .tabs-bar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .tab-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 18px 20px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .tab-btn:nth-child(2n) {
+    border-right: none;
+  }
+
+  @media (min-width: 768px) {
+    .tab-btn {
+      border-bottom: none;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .tab-btn:nth-child(2n) {
+      border-right: 1px solid var(--border-hairline);
+    }
+    .tab-btn:last-child {
+      border-right: none;
+    }
+  }
+
+  .tab-btn:hover {
+    background: rgba(244, 242, 238, 0.04);
+    color: var(--ink-primary);
+  }
+
+  .tab-btn.is-active {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .tab-btn.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--red-signal);
+  }
+
+  .tab-code {
+    font-size: 0.68rem;
+    color: var(--amber-beacon);
+  }
+
+  .tab-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .tabs-panels {
+    padding: clamp(22px, 4vw, 40px);
+  }
+
+  .panel-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .panel-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+    }
+  }
+
+  .panel-code {
+    color: var(--red-signal);
+  }
+
+  .panel-headline {
+    margin: 10px 0 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+
+  .panel-desc {
+    margin: 14px 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .panel-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .panel-list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .panel-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--red-signal);
+    font-weight: 800;
+  }
+
+  .panel-actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .panel-blueprint {
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background:
+      linear-gradient(rgba(244, 242, 238, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 242, 238, 0.03) 1px, transparent 1px),
+      var(--bg-asphalt);
+    background-size: 20px 20px;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .blueprint-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink-muted);
+  }
+
+  .blueprint-status {
+    color: var(--amber-beacon);
+  }
+
+  .blueprint-diagram {
+    margin-block: 18px;
+  }
+
+  .blueprint-diagram svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .blueprint-note {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const tablist = document.querySelector<HTMLElement>('[data-vehicle-tablist]');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-vehicle-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-vehicle-panel]'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function activateTab(targetTab: HTMLButtonElement, moveFocus = false) {
+    const targetId = targetTab.dataset.vehicleTab;
+    tabs.forEach((tab) => {
+      const isSelected = tab === targetTab;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
+
+    panels.forEach((panel) => {
+      const isMatch = panel.dataset.vehiclePanel === targetId;
+      panel.hidden = !isMatch;
+      if (isMatch && !prefersReduced) {
+        gsap.fromTo(
+          panel,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+    });
+
+    if (moveFocus) {
+      targetTab.focus();
+    }
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(tab));
+  });
+
+  tablist?.addEventListener('keydown', (event) => {
+    const currentIndex = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % tabs.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = tabs.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    activateTab(tabs[nextIndex], true);
+  });
+</script>

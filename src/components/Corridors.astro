@@ -1,0 +1,169 @@
+---
+import { BUSINESS, CORRIDORS, buildWhatsappUrl } from '../data/business';
+---
+
+<section class="section corridors-section" aria-label="Şehirlerarası çekici koridorları">
+  <div class="container">
+    <div class="corridors-header" data-reveal>
+      <span class="section-kicker">OTOBAN & ŞEHİRLERARASI KORİDORLAR</span>
+      <h2 class="section-title">
+        BURSA’DAN <span class="accent">İSTANBUL, ANKARA VE ÇEVRE İLLERE</span>
+      </h2>
+      <p class="section-lead">
+        {BUSINESS.intercitySummary} 7/24 şehirlerarası oto çekici ve otoyol acil kurtarma
+        hizmeti sağlıyoruz.
+      </p>
+    </div>
+
+    <div class="gantry-grid">
+      {
+        CORRIDORS.map((corridor) => (
+          <article class="gantry-board" data-reveal>
+            <div class="gantry-top">
+              <span class="gantry-code mono-tag">{corridor.code}</span>
+              <span class="gantry-tag mono-tag">{corridor.routeTag}</span>
+            </div>
+
+            <h3 class="gantry-route">
+              <span>{corridor.from}</span>
+              <span class="gantry-arrow" aria-hidden="true">→</span>
+              <span class="gantry-dest">{corridor.to}</span>
+            </h3>
+
+            <p class="gantry-desc">{corridor.description}</p>
+
+            <div class="gantry-actions">
+              <a
+                href={buildWhatsappUrl(
+                  `Merhaba, ${corridor.waPreset} hizmeti için bilgi almak istiyorum.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="gantry-link"
+              >
+                <span>Güzergah Bilgisi Al</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .corridors-section {
+    background:
+      linear-gradient(180deg, var(--bg-asphalt) 0%, #111318 50%, var(--bg-asphalt) 100%);
+    border-block: 1px solid var(--border-hairline);
+  }
+
+  .corridors-header {
+    margin-bottom: 36px;
+  }
+
+  .gantry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 900px) {
+    .gantry-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .gantry-board {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 2px solid var(--border-strong);
+    box-shadow: inset 0 0 0 4px rgba(14, 15, 18, 0.7);
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s var(--ease-out-expo);
+  }
+
+  .gantry-board:hover {
+    border-color: var(--red-signal);
+    transform: translateY(-3px);
+  }
+
+  .gantry-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .gantry-code {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(245, 166, 35, 0.16);
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    color: var(--amber-beacon);
+  }
+
+  .gantry-tag {
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+  }
+
+  .gantry-route {
+    margin: 20px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gantry-arrow {
+    color: var(--red-signal);
+  }
+
+  .gantry-dest {
+    color: var(--ink-primary);
+  }
+
+  .gantry-desc {
+    margin: 14px 0 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .gantry-actions {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .gantry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+    transition: color 0.2s ease;
+  }
+
+  .gantry-link:hover {
+    color: var(--red-signal);
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import { BUSINESS, FAQ_ITEMS } from '../data/business';
+---
+
+<section id="sss" class="section">
+  <div class="container faq-layout">
+    <div class="faq-intro" data-reveal>
+      <span class="section-kicker">SÜRÜCÜLERDEN SIK SORULANLAR</span>
+      <h2 class="section-title">
+        AKLINIZDAKİLER <span class="accent">NET CEVAPLARLA</span>
+      </h2>
+      <p class="section-lead">
+        Yolda kaldığınızda belirsizlik yaşamamanız için en çok merak edilen soruları
+        açıkça yanıtladık.
+      </p>
+
+      <div class="faq-cta-card">
+        <span class="mono-tag">DOĞRUDAN DESTEK HATTI</span>
+        <p>Acil bir durumdaysanız okumakla vakit kaybetmeyin, hemen arayın.</p>
+        <a href={BUSINESS.phoneHref} class="btn btn-call">
+          <span>{BUSINESS.phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      {
+        FAQ_ITEMS.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary class="faq-summary">
+              <span class="faq-num mono-tag">{String(idx + 1).padStart(2, '0')}</span>
+              <span class="faq-question">{item.question}</span>
+              <span class="faq-chevron" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-layout {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .faq-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+    }
+  }
+
+  .faq-cta-card {
+    margin-top: 28px;
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--red-signal);
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-cta-card .mono-tag {
+    color: var(--amber-beacon);
+  }
+
+  .faq-cta-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    transition: border-color 0.2s ease;
+  }
+
+  .faq-item[open] {
+    border-color: var(--red-signal);
+  }
+
+  .faq-summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-primary);
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-num {
+    color: var(--red-signal);
+    font-size: 0.78rem;
+  }
+
+  .faq-question {
+    line-height: 1.4;
+  }
+
+  .faq-chevron {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--ink-secondary);
+    transition:
+      transform 0.22s ease,
+      background-color 0.22s ease,
+      border-color 0.22s ease;
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(45deg);
+    background: var(--red-signal);
+    border-color: var(--red-signal);
+    color: var(--ink-on-red);
+  }
+
+  .faq-answer {
+    padding: 0 20px 20px 54px;
+  }
+
+  @media (max-width: 540px) {
+    .faq-answer {
+      padding-left: 20px;
+    }
+  }
+
+  .faq-answer p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+</style>

@@ -1,0 +1,258 @@
+---
+import { BUSINESS, DISTRICTS, buildWhatsappUrl } from '../data/business';
+
+const tickerItems = [...DISTRICTS, ...DISTRICTS];
+---
+
+<section id="bolgeler" class="ticker-section" aria-label="Bursa hizmet bölgeleri">
+  <div class="container ticker-head" data-reveal>
+    <div class="ticker-head-left">
+      <span class="section-kicker">BURSA 13 İLÇE · AKTİF KAPSAMA</span>
+      <h2 class="section-title">
+        İLÇENİZİ SEÇİN, <span class="accent">HEMEN YÖNLENDİRELİM</span>
+      </h2>
+    </div>
+    <p class="ticker-head-note">
+      Aşağıdaki ilçelerden birine tıkladığınızda hızlı WhatsApp destek formunda
+      ilçeniz otomatik seçilir; tek dokunuşla konum paylaşabilirsiniz.
+    </p>
+  </div>
+
+  <!-- Slanted highway barrier marquee with scroll-velocity skew -->
+  <div class="ticker-stage">
+    <div class="ticker-skew-wrap" data-ticker-skew>
+      <div class="ticker-track">
+        {
+          tickerItems.map((district, index) => (
+            <a
+              href="#hizli-destek"
+              class="district-chip"
+              data-district-pick={district}
+              aria-label={`${district} ilçesi için hızlı WhatsApp destek mesajı hazırla`}
+              tabindex={index >= DISTRICTS.length ? -1 : 0}
+            >
+              <span class="chip-code mono-tag">
+                16-{String((index % DISTRICTS.length) + 1).padStart(2, '0')}
+              </span>
+              <span class="chip-name">{district}</span>
+              <span class="chip-arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Static accessible full directory of all 13 districts for instant one-click access -->
+  <div class="container district-directory" data-reveal>
+    <div class="directory-header">
+      <span class="mono-tag">TÜM BURSA İLÇELERİ ({DISTRICTS.length})</span>
+      <span class="directory-base mono-tag">MERKEZ: {BUSINESS.locationShort.toUpperCase()}</span>
+    </div>
+    <div class="directory-grid">
+      {
+        DISTRICTS.map((district) => (
+          <a
+            href={buildWhatsappUrl(
+              `Merhaba, Bursa ${district} ilçesindeyim. Oto çekici / yol yardımı desteği almak istiyorum.`
+            )}
+            class="directory-pill"
+            data-district-pick={district}
+            data-prefer-widget="true"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>{district}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ticker-section {
+    position: relative;
+    padding-block: clamp(56px, 7vw, 96px);
+    background: var(--bg-asphalt);
+    overflow: hidden;
+  }
+
+  .ticker-head {
+    display: grid;
+    gap: 18px;
+    align-items: end;
+    margin-bottom: 34px;
+  }
+
+  @media (min-width: 900px) {
+    .ticker-head {
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+    }
+  }
+
+  .ticker-head-note {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .ticker-stage {
+    position: relative;
+    padding-block: 18px;
+    background: linear-gradient(
+      90deg,
+      rgba(226, 35, 26, 0.12) 0%,
+      rgba(20, 22, 26, 0.96) 20%,
+      rgba(20, 22, 26, 0.96) 80%,
+      rgba(226, 35, 26, 0.12) 100%
+    );
+    border-block: 2px solid var(--red-signal);
+    transform: rotate(-1.1deg) scale(1.02);
+    margin-block: 10px 36px;
+    overflow: hidden;
+  }
+
+  .ticker-skew-wrap {
+    will-change: transform;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 14px;
+    padding-inline: 14px;
+    animation: highway-marquee 34s linear infinite;
+  }
+
+  .ticker-stage:hover .ticker-track,
+  .ticker-stage:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes highway-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .district-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink-primary);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s var(--ease-out-expo);
+    white-space: nowrap;
+  }
+
+  .district-chip:hover {
+    background: var(--red-signal);
+    border-color: var(--red-signal);
+    color: var(--ink-on-red);
+    transform: translateY(-2px);
+  }
+
+  .district-chip:hover .chip-code {
+    color: var(--ink-on-red);
+  }
+
+  .chip-code {
+    font-size: 0.7rem;
+    color: var(--amber-beacon);
+  }
+
+  .chip-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .chip-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  .district-directory {
+    margin-top: 24px;
+  }
+
+  .directory-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: var(--ink-muted);
+  }
+
+  .directory-base {
+    color: var(--amber-beacon);
+  }
+
+  .directory-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .directory-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .directory-pill:hover {
+    border-color: var(--red-signal);
+    color: var(--ink-primary);
+    background: rgba(226, 35, 26, 0.12);
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red-signal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-stage {
+      transform: none;
+    }
+    .ticker-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+      justify-content: center;
+    }
+    .district-chip:nth-child(n + 14) {
+      display: none;
+    }
+  }
+</style>

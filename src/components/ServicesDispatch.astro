@@ -1,0 +1,597 @@
+---
+import {
+  BUSINESS,
+  DISPATCH_ISSUES,
+  DISTRICTS,
+  SERVICES,
+  buildWhatsappUrl,
+} from '../data/business';
+
+const defaultIssue = DISPATCH_ISSUES[0];
+const initialPreview = `Merhaba, ${defaultIssue.messageFragment} Konumumu paylaşıyorum.`;
+const initialWaHref = buildWhatsappUrl(initialPreview);
+---
+
+<section id="hizmetler" class="section section-surface">
+  <div class="container">
+    <div class="services-header" data-reveal>
+      <div>
+        <span class="section-kicker">6 AKTİF SERVİS ŞERİDİ</span>
+        <h2 class="section-title">
+          OTOBAN ÇIKIŞI NETLİĞİNDE <span class="accent">HİZMETLERİMİZ</span>
+        </h2>
+      </div>
+      <p class="section-lead">
+        Arıza, kaza, akü-lastik desteği veya şehirlerarası araç taşıma: ihtiyacınıza
+        uygun şeridi seçin, doğrudan ekibimize ulaşın.
+      </p>
+    </div>
+
+    <!-- 6 Numbered Highway Exit Service Lanes -->
+    <div class="lanes-grid">
+      {
+        SERVICES.map((service) => (
+          <article class="lane-card" data-reveal>
+            <div class="lane-top">
+              <span class="lane-badge mono-tag">{service.laneCode}</span>
+              <span class="lane-short mono-tag">{service.shortLabel}</span>
+            </div>
+
+            <h3 class="lane-title">{service.title}</h3>
+            <p class="lane-subtitle">{service.subtitle}</p>
+            <p class="lane-desc">{service.description}</p>
+
+            <ul class="lane-list">
+              {service.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="lane-footer">
+              <a
+                href={buildWhatsappUrl(
+                  `Merhaba, ${service.waPreset} hakkında destek almak istiyorum.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lane-action"
+              >
+                <span>WhatsApp ile Destek İste</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Interactive Dispatch Builder: Durumunu Seç -> WhatsApp Mesajı Oluştur -->
+    <div id="hizli-destek" class="dispatch-panel" data-reveal>
+      <div class="dispatch-grid">
+        <div class="dispatch-controls">
+          <div class="dispatch-kicker-row">
+            <span class="beacon-dot" aria-hidden="true"></span>
+            <span class="mono-tag">HIZLI WHATSAPP MESAJ OLUŞTURUCU</span>
+          </div>
+          <h3 class="dispatch-title">
+            DURUMUNUZU SEÇİN, <span class="accent">TEK DOKUNUŞLA YAZIN</span>
+          </h3>
+          <p class="dispatch-lead">
+            Form doldurma veya bekleme yok: yaşadığınız durumu ve isterseniz ilçenizi
+            seçin, WhatsApp mesajınız anında hazır olsun.
+          </p>
+
+          <div class="control-group">
+            <span class="control-label mono-tag">1. YAŞADIĞINIZ DURUM</span>
+            <div class="issue-chips" role="radiogroup" aria-label="Durum seçimi">
+              {
+                DISPATCH_ISSUES.map((issue, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? 'true' : 'false'}
+                    class:list={['issue-chip', { 'is-active': idx === 0 }]}
+                    data-issue-btn
+                    data-issue-label={issue.label}
+                    data-issue-fragment={issue.messageFragment}
+                  >
+                    <span class="issue-code mono-tag">{issue.code}</span>
+                    <span>{issue.label}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="dispatch-district" class="control-label mono-tag">
+                2. İLÇE / BÖLGE (OPSİYONEL)
+              </label>
+              <select id="dispatch-district" class="dispatch-select" data-district-select>
+                <option value="">Bursa — İlçe Seçiniz (Opsiyonel)</option>
+                {DISTRICTS.map((district) => <option value={district}>{district}</option>)}
+                <option value="Otoyol / Şehirlerarası">Otoyol / Şehirlerarası</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="dispatch-vehicle" class="control-label mono-tag">
+                3. ARAÇ TİPİ (OPSİYONEL)
+              </label>
+              <select id="dispatch-vehicle" class="dispatch-select" data-vehicle-select>
+                <option value="">Araç Sınıfı (Opsiyonel)</option>
+                <option value="Binek araç">Binek Araç</option>
+                <option value="SUV / 4x4">SUV / 4x4</option>
+                <option value="Hafif ticari / Minibüs">Hafif Ticari / Minibüs</option>
+                <option value="Ağır vasıta / Kamyon">Ağır Vasıta / Kamyon</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="dispatch-preview-box">
+          <div class="preview-header">
+            <span class="mono-tag">HAZIRLANAN WHATSAPP MESAJI</span>
+            <span class="mono-tag preview-dest">{BUSINESS.phoneDisplay}</span>
+          </div>
+
+          <div class="preview-bubble" aria-live="polite" data-message-preview>
+            {initialPreview}
+          </div>
+
+          <p class="preview-tip">
+            WhatsApp açıldıktan sonra ataç / konum simgesiyle mevcut GPS konumunuzu
+            eklemeniz yönlendirmeyi hızlandırır.
+          </p>
+
+          <div class="preview-actions">
+            <a
+              href={initialWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp dispatch-send-btn"
+              data-wa-submit
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+              <span>WhatsApp ile Mesajı Gönder</span>
+            </a>
+
+            <a href={BUSINESS.phoneHref} class="btn btn-call dispatch-call-btn">
+              <span>Direkt Ara: {BUSINESS.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-header {
+    display: grid;
+    gap: 18px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 900px) {
+    .services-header {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+    }
+  }
+
+  .lanes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 720px) {
+    .lanes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .lanes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .lane-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--bg-asphalt);
+    border: 1px solid var(--border-hairline);
+    border-top: 3px solid var(--red-signal);
+    border-radius: var(--radius-md);
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s var(--ease-out-expo),
+      box-shadow 0.25s ease;
+  }
+
+  .lane-card:hover {
+    border-color: var(--border-strong);
+    border-top-color: var(--red-signal);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.85);
+  }
+
+  .lane-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .lane-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--red-signal);
+    color: var(--ink-on-red);
+    font-size: 0.72rem;
+  }
+
+  .lane-short {
+    color: var(--amber-beacon);
+    font-size: 0.7rem;
+    text-align: right;
+  }
+
+  .lane-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.75rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+
+  .lane-subtitle {
+    margin: 6px 0 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .lane-desc {
+    margin: 12px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .lane-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px dashed var(--border-hairline);
+    display: grid;
+    gap: 7px;
+  }
+
+  .lane-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
+  .lane-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 2px;
+    background: var(--red-signal);
+  }
+
+  .lane-footer {
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .lane-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(244, 242, 238, 0.04);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .lane-action:hover {
+    background: rgba(226, 35, 26, 0.16);
+    border-color: var(--red-signal);
+  }
+
+  /* Interactive Dispatch Builder */
+  .dispatch-panel {
+    margin-top: clamp(44px, 6vw, 72px);
+    padding: clamp(24px, 4vw, 40px);
+    background:
+      radial-gradient(circle at top right, rgba(226, 35, 26, 0.14), transparent 52%),
+      var(--bg-asphalt);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--red-signal);
+    border-radius: var(--radius-lg);
+    scroll-margin-top: calc(var(--header-height) + 20px);
+  }
+
+  .dispatch-grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  @media (min-width: 960px) {
+    .dispatch-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+  }
+
+  .dispatch-kicker-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--amber-beacon);
+    margin-bottom: 12px;
+  }
+
+  .dispatch-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 0.96;
+    text-transform: uppercase;
+  }
+
+  .dispatch-title .accent {
+    color: var(--red-signal);
+  }
+
+  .dispatch-lead {
+    margin: 12px 0 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    max-width: 56ch;
+  }
+
+  .control-group {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .control-label {
+    color: var(--ink-secondary);
+    font-size: 0.72rem;
+  }
+
+  .issue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .issue-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .issue-chip:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .issue-chip.is-active {
+    background: var(--red-signal);
+    border-color: var(--red-signal);
+    color: var(--ink-on-red);
+  }
+
+  .issue-chip .issue-code {
+    font-size: 0.68rem;
+    opacity: 0.78;
+  }
+
+  .control-row {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .control-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .dispatch-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .dispatch-select option {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .dispatch-preview-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--ink-muted);
+  }
+
+  .preview-dest {
+    color: var(--whatsapp);
+  }
+
+  .preview-bubble {
+    margin-block: 18px;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(37, 211, 102, 0.08);
+    border: 1px solid rgba(37, 211, 102, 0.32);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-primary);
+    min-height: 92px;
+  }
+
+  .preview-tip {
+    margin: 0 0 18px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .preview-actions {
+    display: grid;
+    gap: 10px;
+  }
+
+  .dispatch-send-btn,
+  .dispatch-call-btn {
+    width: 100%;
+  }
+</style>
+
+<script>
+  const WHATSAPP_NUMBER = '905383807195';
+
+  const issueButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-issue-btn]')
+  );
+  const districtSelect = document.querySelector<HTMLSelectElement>('[data-district-select]');
+  const vehicleSelect = document.querySelector<HTMLSelectElement>('[data-vehicle-select]');
+  const previewEl = document.querySelector<HTMLElement>('[data-message-preview]');
+  const waSubmitLink = document.querySelector<HTMLAnchorElement>('[data-wa-submit]');
+
+  let activeFragment =
+    issueButtons[0]?.dataset.issueFragment ||
+    'Aracım arızalandı, oto çekici desteğine ihtiyacım var.';
+
+  function updateDispatchPreview() {
+    const parts: string[] = ['Merhaba,'];
+
+    const district = districtSelect?.value?.trim();
+    if (district) {
+      if (district === 'Otoyol / Şehirlerarası') {
+        parts.push('otoyol / şehirlerarası güzergahındayım.');
+      } else {
+        parts.push(`Bursa ${district} ilçesindeyim.`);
+      }
+    }
+
+    const vehicle = vehicleSelect?.value?.trim();
+    if (vehicle) {
+      parts.push(`Araç sınıfı: ${vehicle}.`);
+    }
+
+    parts.push(activeFragment);
+    parts.push('Konumumu paylaşıyorum.');
+
+    const finalMessage = parts.join(' ');
+    if (previewEl) {
+      previewEl.textContent = finalMessage;
+    }
+    if (waSubmitLink) {
+      waSubmitLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalMessage)}`;
+    }
+  }
+
+  issueButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      issueButtons.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-checked', 'true');
+      activeFragment = btn.dataset.issueFragment || activeFragment;
+      updateDispatchPreview();
+    });
+  });
+
+  districtSelect?.addEventListener('change', updateDispatchPreview);
+  vehicleSelect?.addEventListener('change', updateDispatchPreview);
+
+  // Connect 13-district ticker chips & directory pills to pre-fill the widget
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-district-pick]')
+    .forEach((chip) => {
+      chip.addEventListener('click', (event) => {
+        const pickedDistrict = chip.dataset.districtPick;
+        const targetWidget = document.querySelector<HTMLElement>('#hizli-destek');
+        if (!pickedDistrict || !districtSelect || !targetWidget) return;
+
+        event.preventDefault();
+        districtSelect.value = pickedDistrict;
+        updateDispatchPreview();
+        targetWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        districtSelect.focus({ preventScroll: true });
+      });
+    });
+
+  updateDispatchPreview();
+</script>

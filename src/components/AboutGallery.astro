@@ -1,0 +1,454 @@
+---
+import { BUSINESS, GALLERY_FRAMES } from '../data/business';
+import { withBase } from '../utils/paths';
+---
+
+<section id="galeri" class="section section-surface">
+  <div class="container">
+    <!-- Editorial About + Operational Principles -->
+    <div class="about-grid" data-reveal>
+      <div class="about-copy">
+        <span class="section-kicker">SAHADAN GERÇEK GÖRÜNTÜLER · HAKKIMIZDA</span>
+        <h2 class="section-title">
+          YILDIRIM MERKEZLİ <span class="accent">7/24 GÜVENİLİR ÇEKİCİ</span>
+        </h2>
+        <p class="section-lead">
+          {BUSINESS.name}, Yıldırım merkezli operasyon yapısıyla Bursa’nın 13 ilçesinde ve
+          otoyol bağlantılarında kesintisiz oto çekici, oto kurtarma ve yol yardımı sunar.
+        </p>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="mono-tag principle-code">01 · SİGORTA KOORDİNASYONU</span>
+            <h3>Sigorta Anlaşmalı Hizmet</h3>
+            <p>{BUSINESS.insuranceNote}. Kaza ve arıza anında süreci sizinle birlikte takip ediyoruz.</p>
+          </div>
+
+          <div class="principle-card">
+            <span class="mono-tag principle-code">02 · ŞEFFAF İLETİŞİM</span>
+            <h3>Yola Çıkmadan Net Bilgi</h3>
+            <p>
+              Konumunuzu ve araç sınıfınızı öğrendikten sonra yönlendirme ve ücret bilgisini
+              açıkça paylaşarak hareket ediyoruz.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="livery-card">
+        <span class="mono-tag livery-kicker">ARAÇ ÜSTÜ KİMLİK</span>
+        <p class="livery-big">{BUSINESS.liveryPrimary}</p>
+        <p class="livery-sub">{BUSINESS.liverySecondary}</p>
+        <div class="livery-meta">
+          <div>
+            <span class="mono-tag">MERKEZ</span>
+            <strong>{BUSINESS.locationShort}</strong>
+          </div>
+          <div>
+            <span class="mono-tag">ÇALIŞMA SAATİ</span>
+            <strong>{BUSINESS.hoursDetail}</strong>
+          </div>
+          <div>
+            <span class="mono-tag">TELEFON</span>
+            <a href={BUSINESS.phoneHref}><strong>{BUSINESS.phoneDisplay}</strong></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Unique Genuine Fleet Photos — Editorial Asymmetrical Framing + Duotone-to-Color Hover -->
+    <div class="gallery-grid">
+      {
+        GALLERY_FRAMES.map((frame) => (
+          <figure class:list={['gallery-frame', `frame-${frame.aspect}`]} data-reveal>
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-lightbox-open
+              data-lightbox-src={withBase(frame.src)}
+              data-lightbox-title={frame.title}
+              data-lightbox-caption={frame.caption}
+              data-lightbox-alt={frame.alt}
+              aria-label={`${frame.title} fotoğrafını büyüt`}
+            >
+              <span class="gallery-media">
+                <img
+                  src={withBase(frame.src)}
+                  alt={frame.alt}
+                  width={frame.width}
+                  height={frame.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="gallery-img"
+                />
+                <span class="gallery-duotone" aria-hidden="true"></span>
+                <span class="gallery-zoom-badge mono-tag" aria-hidden="true">
+                  BÜYÜT +
+                </span>
+              </span>
+            </button>
+            <figcaption class="gallery-caption">
+              <span class="mono-tag caption-code">{frame.code}</span>
+              <h3 class="caption-title">{frame.title}</h3>
+              <p class="caption-text">{frame.caption}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Accessible Native Dialog Lightbox -->
+  <dialog class="lightbox-dialog" aria-label="Fotoğraf önizleme" data-lightbox-dialog>
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span class="mono-tag" data-lightbox-heading>SAHA GÖRÜNTÜSÜ</span>
+        <button
+          type="button"
+          class="lightbox-close"
+          aria-label="Önizlemeyi kapat"
+          data-lightbox-close
+        >
+          Kapat ×
+        </button>
+      </div>
+      <div class="lightbox-media" data-lightbox-media></div>
+      <p class="lightbox-desc" data-lightbox-desc></p>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 28px;
+    margin-bottom: clamp(40px, 5vw, 60px);
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .about-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+    }
+  }
+
+  .principles-grid {
+    margin-top: 28px;
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .principles-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .principle-card {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-asphalt);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .principle-code {
+    color: var(--red-signal);
+    font-size: 0.7rem;
+  }
+
+  .principle-card h3 {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+  }
+
+  .principle-card p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.58;
+  }
+
+  .livery-card {
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background:
+      linear-gradient(135deg, rgba(226, 35, 26, 0.16) 0%, rgba(14, 15, 18, 0.96) 55%),
+      var(--bg-asphalt);
+    border: 1px solid var(--border-red);
+  }
+
+  .livery-kicker {
+    color: var(--amber-beacon);
+  }
+
+  .livery-big {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 0.96;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+
+  .livery-sub {
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--red-signal);
+  }
+
+  .livery-meta {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-hairline);
+    display: grid;
+    gap: 14px;
+  }
+
+  .livery-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .livery-meta .mono-tag {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+
+  .livery-meta strong {
+    font-size: 0.96rem;
+    color: var(--ink-primary);
+  }
+
+  .livery-meta a:hover strong {
+    color: var(--red-signal);
+  }
+
+  /* 3-Frame Editorial Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .gallery-grid {
+      grid-template-columns: 1.35fr 0.95fr 0.9fr;
+      align-items: stretch;
+    }
+  }
+
+  .gallery-frame {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-asphalt);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .gallery-trigger {
+    all: unset;
+    display: block;
+    cursor: zoom-in;
+    position: relative;
+  }
+
+  .gallery-trigger:focus-visible {
+    outline: 2px solid var(--amber-beacon);
+    outline-offset: -2px;
+  }
+
+  .gallery-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #0a0b0e;
+  }
+
+  @media (min-width: 900px) {
+    .frame-wide .gallery-media,
+    .frame-square .gallery-media,
+    .frame-portrait .gallery-media {
+      aspect-ratio: auto;
+      height: 360px;
+    }
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(0.45) contrast(1.08);
+    transition:
+      transform 0.55s var(--ease-out-expo),
+      filter 0.45s ease;
+  }
+
+  .gallery-duotone {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      145deg,
+      rgba(226, 35, 26, 0.24) 0%,
+      rgba(14, 15, 18, 0.36) 100%
+    );
+    mix-blend-mode: multiply;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .gallery-trigger:hover .gallery-img,
+  .gallery-trigger:focus-visible .gallery-img {
+    filter: grayscale(0) contrast(1.03);
+    transform: scale(1.04);
+  }
+
+  .gallery-trigger:hover .gallery-duotone,
+  .gallery-trigger:focus-visible .gallery-duotone {
+    opacity: 0;
+  }
+
+  .gallery-zoom-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    background: rgba(14, 15, 18, 0.85);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    font-size: 0.68rem;
+  }
+
+  .gallery-caption {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .caption-code {
+    font-size: 0.68rem;
+    color: var(--amber-beacon);
+  }
+
+  .caption-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .caption-text {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* Lightbox Dialog */
+  .lightbox-dialog {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-asphalt);
+    color: var(--ink-primary);
+    width: min(92vw, 980px);
+    max-height: 92vh;
+    overflow: auto;
+  }
+
+  .lightbox-dialog::backdrop {
+    background: rgba(6, 7, 9, 0.86);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-inner {
+    padding: 18px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .lightbox-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lightbox-close {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--red-signal);
+    color: var(--ink-on-red);
+    border: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  .lightbox-media :global(.lightbox-img) {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: #08090b;
+  }
+
+  .lightbox-desc {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  const dialogMedia = document.querySelector<HTMLElement>('[data-lightbox-media]');
+  const dialogHeading = document.querySelector<HTMLElement>('[data-lightbox-heading]');
+  const dialogDesc = document.querySelector<HTMLElement>('[data-lightbox-desc]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dialog || !dialogMedia) return;
+      const img = document.createElement('img');
+      img.src = btn.dataset.lightboxSrc || '';
+      img.alt = btn.dataset.lightboxAlt || '';
+      img.className = 'lightbox-img';
+      dialogMedia.replaceChildren(img);
+      if (dialogHeading) dialogHeading.textContent = btn.dataset.lightboxTitle || '';
+      if (dialogDesc) dialogDesc.textContent = btn.dataset.lightboxCaption || '';
+      dialog.showModal();
+    });
+  });
+
+  dialog?.addEventListener('close', () => {
+    dialogMedia?.replaceChildren();
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>

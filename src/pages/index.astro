@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import RouteSpine from '../components/RouteSpine.astro';
+import HighwayTicker from '../components/HighwayTicker.astro';
+import ServicesDispatch from '../components/ServicesDispatch.astro';
+import VehicleTabs from '../components/VehicleTabs.astro';
+import Corridors from '../components/Corridors.astro';
+import AboutGallery from '../components/AboutGallery.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="icerik" class="page-main">
+    <Hero />
+    <div class="spine-wrap">
+      <RouteSpine />
+      <HighwayTicker />
+      <ServicesDispatch />
+      <VehicleTabs />
+      <Corridors />
+      <AboutGallery />
+      <FaqSection />
+    </div>
+  </main>
+  <Footer />
+  <MobileDock />
+</BaseLayout>
+
+<style>
+  .page-main {
+    position: relative;
+  }
+
+  .spine-wrap {
+    position: relative;
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import '../styles/global.css';
+import { BUSINESS, DISTRICTS, FAQ_ITEMS, SERVICES } from '../data/business';
+import { absoluteUrl, withBase } from '../utils/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${BUSINESS.name} | Bursa 7/24 Oto Çekici, Oto Kurtarma ve Yol Yardımı`,
+  description = `Yıldırım, Bursa merkezli Öztürk Oto Kurtarıcı: Bursa'nın 13 ilçesinde ve şehirlerarası otobanlarda 7/24 oto çekici, kaza kurtarma, vinçli kurtarma ve yol yardımı. Tel: ${BUSINESS.phoneDisplay}.`,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl('/', Astro.site);
+const ogImageUrl = absoluteUrl(BUSINESS.ogImagePath, Astro.site);
+const logoUrl = absoluteUrl(BUSINESS.logoPath, Astro.site);
+const heroPreloadDesktop = withBase('/images/hero-bursa-oto-kurtarma.webp');
+const heroPreloadMobile = withBase('/images/hero-bursa-oto-kurtarma-mobile.webp');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['AutomotiveBusiness', 'EmergencyService'],
+      '@id': `${canonicalUrl}#organization`,
+      name: BUSINESS.name,
+      url: canonicalUrl,
+      telephone: BUSINESS.phoneE164,
+      email: BUSINESS.email,
+      image: ogImageUrl,
+      logo: logoUrl,
+      description,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: BUSINESS.districtBase,
+        addressRegion: BUSINESS.city,
+        addressCountry: BUSINESS.country,
+      },
+      areaServed: [
+        ...DISTRICTS.map((district) => ({
+          '@type': 'AdministrativeArea',
+          name: `${district}, Bursa`,
+        })),
+        { '@type': 'City', name: 'İstanbul' },
+        { '@type': 'City', name: 'Ankara' },
+      ],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Oto Çekici ve Yol Yardımı Hizmetleri',
+        itemListElement: SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0E0F12" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="Öztürk Oto Kurtarıcı — Bursa 7/24 Oto Çekici ve Yol Yardımı"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Preload Hero LCP image -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href={heroPreloadMobile}
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href={heroPreloadDesktop}
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+
+    <!-- Google Fonts: Barlow Condensed + Manrope + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">Ana içeriğe atla</a>
+    <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

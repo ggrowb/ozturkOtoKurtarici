@@ -1,0 +1,360 @@
+---
+import { BUSINESS } from '../data/business';
+import { withBase } from '../utils/paths';
+
+const navLinks = [
+  { href: '#hizmetler', label: 'Hizmetler' },
+  { href: '#bolgeler', label: 'Bölgeler' },
+  { href: '#araclar', label: 'Araçlar' },
+  { href: '#galeri', label: 'Galeri' },
+  { href: '#sss', label: 'SSS' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner">
+    <a href="#top" class="brand-link" aria-label={`${BUSINESS.name} — Başa dön`}>
+      <span class="brand-plate">
+        <img
+          src={withBase(BUSINESS.logoPath)}
+          alt={BUSINESS.name}
+          width="700"
+          height="263"
+          class="brand-logo"
+          decoding="async"
+        />
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Ana gezinme">
+      <ul>
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BUSINESS.phoneHref} class="phone-pill">
+        <span class="phone-pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </span>
+        <span class="phone-pill-number">{BUSINESS.phoneDisplay}</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+        aria-controls="mobil-menu"
+        data-menu-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobil-menu" hidden data-mobile-drawer>
+    <div class="container mobile-drawer-inner">
+      <nav aria-label="Mobil gezinme">
+        <ul>
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href} data-drawer-link>{link.label}</a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="#hizli-destek" data-drawer-link>WhatsApp Hızlı Mesaj</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-meta">
+        <span class="mono-tag">{BUSINESS.hoursDisplay} · {BUSINESS.locationShort}</span>
+        <a href={BUSINESS.phoneHref} class="btn btn-call">
+          {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background: rgba(14, 15, 18, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244, 242, 238, 0.08);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(14, 15, 18, 0.94);
+    border-bottom-color: rgba(244, 242, 238, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-plate {
+    display: inline-flex;
+    align-items: center;
+    background: #f4f2ee;
+    padding: 5px 12px 5px 10px;
+    border-radius: 5px;
+    border-left: 4px solid var(--red-signal);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s var(--ease-out-expo);
+  }
+
+  .brand-link:hover .brand-plate {
+    transform: translateY(-1px);
+  }
+
+  .brand-logo {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) {
+    .brand-logo {
+      height: 38px;
+    }
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .primary-nav {
+      display: block;
+    }
+  }
+
+  .primary-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .primary-nav a {
+    position: relative;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    letter-spacing: 0.02em;
+    padding-block: 6px;
+    transition: color 0.2s ease;
+  }
+
+  .primary-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--red-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+
+  .primary-nav a:hover {
+    color: var(--ink-primary);
+  }
+
+  .primary-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-signal);
+    color: var(--ink-on-red);
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 20px -6px rgba(226, 35, 26, 0.55);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s var(--ease-out-expo);
+  }
+
+  @media (min-width: 640px) {
+    .phone-pill {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .phone-pill:hover {
+    background: var(--red-deep);
+    transform: translateY(-1px);
+  }
+
+  .phone-pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: rgba(244, 242, 238, 0.04);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 18px;
+    height: 2px;
+    background: var(--ink-primary);
+    transition: transform 0.22s ease;
+  }
+
+  .menu-toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  @media (min-width: 960px) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: rgba(14, 15, 18, 0.98);
+    border-bottom: 1px solid var(--border-strong);
+    padding-block: 24px 28px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+  }
+
+  .mobile-drawer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  .mobile-drawer a[data-drawer-link] {
+    display: block;
+    padding: 12px 4px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+  }
+
+  .mobile-drawer-meta {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-drawer-meta .mono-tag {
+    color: var(--ink-muted);
+  }
+</style>
+
+<script>
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+  if (toggleBtn && drawer) {
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Menüyü aç');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !drawer.hidden;
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.hidden = false;
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.setAttribute('aria-label', 'Menüyü kapat');
+      }
+    });
+
+    drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !drawer.hidden) {
+        closeDrawer();
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>
